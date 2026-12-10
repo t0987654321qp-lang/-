@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نمبر ون | مطبخ كيك منزلي فاخر</title>
+
+    <!-- استدعاء خطوط عربية أنيقة ومقروءة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDF8F4',
+                            100: '#F8EFE8',
+                            200: '#EFE0D3',
+                        },
+                        cocoa: {
+                            700: '#5D392B',
+                            800: '#3F251A',
+                            900: '#2A1710',
+                        },
+                        caramel: {
+                            400: '#E2A668',
+                            500: '#C88948',
+                            600: '#A56A2E',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 14px 34px -12px rgba(42, 23, 16, 0.12)',
+                        card: '0 18px 38px -16px rgba(42, 23, 16, 0.16)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html, body {
+            background-color: #FDF8F4;
+            color: #2A1710;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        .glass-header {
+            background: rgba(253, 248, 244, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .hero-surface {
+            background:
+                radial-gradient(circle at 88% 15%, rgba(226, 166, 104, 0.22), transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(165, 106, 46, 0.12), transparent 50%),
+                linear-gradient(180deg, #F8EFE8 0%, #FDF8F4 100%);
+        }
+
+        .cake-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+        }
+
+        .cake-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 40px -16px rgba(42, 23, 16, 0.18);
+            border-color: #E2A668;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .cake-card,
+            .cake-card:hover,
+            .transition-all,
+            .transition-transform,
+            .transition-colors {
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8EFE8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C88948;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== الشريط العلوي (Navbar) ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-header border-b border-cream-200/90">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 sm:h-20 gap-2">
+
+                <!-- شعار المشروع المنزلي -->
+                <a href="#home" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-cocoa-900 via-cocoa-800 to-caramel-600 flex items-center justify-center text-amber-200 shadow-md shrink-0">
+                        <span class="font-serif text-lg sm:text-2xl font-bold">#1</span>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="font-serif text-xl sm:text-3xl font-bold text-cocoa-900 block leading-tight truncate">نمبر ون</span>
+                        <span class="text-[10px] sm:text-xs text-caramel-600 font-bold block truncate">مطبخ منزلي • كيك طازج عند الطلب</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل السريعة وأزرار الزبون -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <a href="#menu" class="hidden md:inline-flex items-center text-xs sm:text-sm font-bold text-cocoa-800 hover:text-caramel-600 px-3 py-2 rounded-xl transition-colors">
+                        قائمة الكيك
+                    </a>
+                    <a href="#offers-section" class="hidden md:inline-flex items-center text-xs sm:text-sm font-bold text-cocoa-800 hover:text-caramel-600 px-3 py-2 rounded-xl transition-colors">
+                        التخفيضات
+                    </a>
+                    <a href="#contact-section" class="hidden md:inline-flex items-center text-xs sm:text-sm font-bold text-cocoa-800 hover:text-caramel-600 px-3 py-2 rounded-xl transition-colors">
+                        الموقع والتواصل
+                    </a>
+
+                    <!-- زر المراسلة المباشرة -->
+                    <button
+                        type="button"
+                        onclick="openCustomerChat()"
+                        class="relative flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm shadow-xs transition-all"
+                    >
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                        </svg>
+                        <span>مراسلة</span>
+                        <span id="customer-unread-dot" class="hidden absolute -top-1 -right-1 w-3 h-3 bg-amber-300 border-2 border-white rounded-full"></span>
+                    </button>
+
+                    <!-- زر السلة -->
+                    <button
+                        type="button"
+                        onclick="toggleCartModal()"
+                        class="relative flex items-center gap-1.5 bg-cocoa-900 hover:bg-caramel-600 text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm shadow-xs transition-all"
+                    >
+                        <svg class="w-4 h-4 text-caramel-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span>سلتي</span>
+                        <span id="nav-cart-count" class="bg-caramel-500 text-white text-xs min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center font-black">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== المحتوى الرئيسي لواجهة الزبائن ==================== -->
+    <main class="flex-1 pt-18 sm:pt-20">
+
+        <!-- القسم الترحيبي الجذاب -->
+        <section id="home" class="hero-surface py-12 sm:py-18 lg:py-20 border-b border-cream-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                    <!-- النص الرئيسي وأزرار البدء -->
+                    <div class="lg:col-span-7 text-center lg:text-right space-y-5">
+                        <div class="inline-flex items-center gap-2 bg-white/95 px-4 py-1.5 rounded-full border border-caramel-400/40 shadow-2xs text-xs sm:text-sm font-extrabold text-cocoa-800">
+                            <span class="w-2.5 h-2.5 rounded-full bg-caramel-500"></span>
+                            <span>تحضير منزلي طازج بعناية يومية</span>
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa-900 leading-[1.18]">
+                            دفء الكيك المنزلي الفاخر في <span class="text-caramel-600">نمبر ون</span>
+                        </h1>
+
+                        <p class="text-cocoa-700 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            نُعدّ أصناف الكيك والحلويات المنزلية الغنية بالشوكولاتة والصوصات والكريمة الطازجة عند الطلب، مع عروض موسمية وأكواد خصم فورية وتجربة طلب سهلة وسريعة.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                            <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cocoa-900 hover:bg-caramel-600 text-white font-extrabold px-7 py-3.5 rounded-2xl shadow-soft transition-all text-sm sm:text-base">
+                                <span>تصفح قائمة الكيك</span>
+                                <span>↓</span>
+                            </a>
+                            <a href="#offers-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-cream-100 text-cocoa-900 border border-cream-200 font-extrabold px-6 py-3.5 rounded-2xl shadow-2xs transition-all text-sm sm:text-base">
+                                <span>العروض وكود الخصم</span>
+                            </a>
+                            <button type="button" onclick="openCustomerChat()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-2xs transition-all text-sm sm:text-base">
+                                <span>مراسلة مباشرة</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة عرض جانبية أنيقة لمطبخ نمبر ون -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl border border-cream-200 shadow-card overflow-hidden">
+                            <div class="relative aspect-[16/10] bg-cocoa-900 overflow-hidden">
+                                <img
+                                    id="hero-featured-img"
+                                    src="1000002648.jpg"
+                                    alt="تشكيلة كيك نمبر ون المنزلية"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-cocoa-900/80 via-cocoa-900/20 to-transparent"></div>
+                                <div class="absolute bottom-4 right-4 left-4 flex items-end justify-between gap-2 text-white">
+                                    <div>
+                                        <span class="inline-block bg-caramel-500 text-white text-[11px] font-extrabold px-3 py-0.5 rounded-full mb-1">
+                                            الأكثر مبيعاً
+                                        </span>
+                                        <p class="font-serif text-2xl font-bold leading-tight">البركاني وتشكيلة الكيك المنزلي</p>
+                                    </div>
+                                    <span class="bg-white/95 text-cocoa-900 font-black text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow shrink-0">
+                                        من 1,000 د.ع
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 sm:p-5 grid grid-cols-3 gap-2.5 text-center bg-cream-50/70">
+                                <div class="bg-white rounded-2xl border border-cream-200 p-2.5">
+                                    <span class="text-sm sm:text-base font-black text-cocoa-900 block">9 أصناف</span>
+                                    <span class="text-[11px] font-bold text-cocoa-700">تشكيلة متنوعة</span>
+                                </div>
+                                <div class="bg-white rounded-2xl border border-cream-200 p-2.5">
+                                    <span class="text-sm sm:text-base font-black text-caramel-600 block">طازج 100%</span>
+                                    <span class="text-[11px] font-bold text-cocoa-700">مطبخ منزلي</span>
+                                </div>
+                                <div class="bg-white rounded-2xl border border-cream-200 p-2.5">
+                                    <span class="text-sm sm:text-base font-black text-emerald-700 block">استلام/توصيل</span>
+                                    <span class="text-[11px] font-bold text-cocoa-700">حسب رغبتك</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم قائمة الكيك مع البحث والفلترة -->
+        <section id="menu" class="py-12 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-cream-200 pb-6">
+                    <div class="space-y-1.5 text-center md:text-right">
+                        <span class="text-caramel-600 font-extrabold text-xs sm:text-sm tracking-wide block">تشكيلة مختارة بعناية</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa-900">قائمة الكيك</h2>
+                    </div>
+
+                    <!-- حقل البحث المباشر -->
+                    <div class="w-full md:w-80 relative">
+                        <input
+                            id="menu-search-input"
+                            type="search"
+                            oninput="handleSearchInput(this.value)"
+                            placeholder="ابحث عن كيكة بالاسم..."
+                            class="w-full bg-cream-50 border border-cream-200 focus:border-caramel-500 rounded-2xl py-3 px-4 pr-10 text-sm text-cocoa-900 placeholder:text-cocoa-700/60 focus:outline-none transition-all"
+                        >
+                        <svg class="w-4 h-4 text-cocoa-700/70 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- أزرار تصفية الفئات -->
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                    <button type="button" onclick="filterMenu('all')" data-cat="all" class="cat-btn bg-cocoa-900 text-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition-all">
+                        الكل
+                    </button>
+                    <button type="button" onclick="filterMenu('volcano')" data-cat="volcano" class="cat-btn bg-cream-100 hover:bg-cream-200 text-cocoa-900 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all">
+                        البركاني
+                    </button>
+                    <button type="button" onclick="filterMenu('despacito')" data-cat="despacito" class="cat-btn bg-cream-100 hover:bg-cream-200 text-cocoa-900 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all">
+                        دسباسيتو
+                    </button>
+                    <button type="button" onclick="filterMenu('plate')" data-cat="plate" class="cat-btn bg-cream-100 hover:bg-cream-200 text-cocoa-900 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all">
+                        كيك بالصحن
+                    </button>
+                    <button type="button" onclick="filterMenu('special')" data-cat="special" class="cat-btn bg-cream-100 hover:bg-cream-200 text-cocoa-900 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all">
+                        أصناف مميزة
+                    </button>
+                </div>
+
+                <!-- شبكة أصناف الكيك -->
+                <div id="cakes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+                    <!-- يتم تعبئتها عبر JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التخفيضات والعروض وكود التخفيض -->
+        <section id="offers-section" class="py-12 sm:py-16 bg-cream-50 border-t border-cream-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-cream-200 pb-6">
+                    <div class="space-y-2 text-center lg:text-right">
+                        <span class="inline-flex items-center bg-amber-100 text-caramel-600 px-3.5 py-1 rounded-full text-xs font-extrabold">
+                            عروض وتخفيضات مطبخ نمبر ون
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa-900">
+                            التخفيضات والعروض
+                        </h2>
+                        <p class="text-cocoa-700 text-xs sm:text-sm md:text-base max-w-2xl">
+                            اطّلع على التخفيضات السارية على الكيك المنزلي أو أدخل كود التخفيض لتطبيق الخصم فوراً على الأسعار وحساب السلة.
+                        </p>
+                    </div>
+
+                    <!-- صندوق إدخال كود التخفيض (Promo Code) -->
+                    <div class="w-full lg:w-[420px] bg-white rounded-3xl border border-cream-200 p-4 sm:p-5 shadow-soft space-y-2.5 shrink-0">
+                        <label for="offers-promo-input" class="block text-xs font-extrabold text-cocoa-900">
+                            كود التخفيض:
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <input
+                                id="offers-promo-input"
+                                type="text"
+                                dir="ltr"
+                                maxlength="24"
+                                placeholder="مثال: NUM1"
+                                oninput="this.value = this.value.toUpperCase().replace(/\s+/g, '')"
+                                onkeydown="if(event.key==='Enter'){event.preventDefault(); applyPromoCodeFromInput('offers-promo-input');}"
+                                class="flex-1 bg-cream-50 border border-cream-200 focus:border-caramel-500 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-black tracking-wider text-cocoa-900 text-left uppercase focus:outline-none"
+                            >
+                            <button
+                                type="button"
+                                onclick="applyPromoCodeFromInput('offers-promo-input')"
+                                class="bg-cocoa-900 hover:bg-caramel-600 text-white font-extrabold px-4 py-2.5 rounded-2xl text-xs sm:text-sm shadow-2xs transition-all shrink-0"
+                            >
+                                تطبيق الكود
+                            </button>
+                        </div>
+                        <div id="offers-promo-feedback" class="text-[11px] font-bold text-cocoa-700 min-h-[18px]">
+                            أدخل كود التخفيض واضغط "تطبيق الكود".
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قائمة التخفيضات والعروض النشطة -->
+                <div id="offers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                    <!-- يتم تعبئتها عبر JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم عرض رقم الهاتف وموقع الاستلام المنزلي المحفوظ -->
+        <section id="contact-section" class="py-12 sm:py-16 bg-white border-t border-cream-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-br from-cream-50 to-cream-100/80 rounded-3xl border border-cream-200 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-2xs">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="text-xs font-extrabold text-caramel-600 block">التواصل والاستلام المنزلي</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa-900">الهاتف وموقع الاستلام المنزلي</h2>
+                        <p class="text-xs sm:text-sm text-cocoa-700 leading-relaxed">
+                            يمكنك التواصل مباشرة مع مطبخ نمبر ون أو استلام طلبك من الموقع المنزلي المحدد أدناه.
+                        </p>
+                    </div>
+
+                    <div class="w-full lg:w-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="bg-white rounded-2xl border border-cream-200 p-4 space-y-1 shadow-2xs">
+                            <span class="text-[11px] font-bold text-cocoa-700 block">رقم الهاتف</span>
+                            <p id="display-owner-phone" dir="ltr" class="text-sm sm:text-base font-black text-cocoa-900 text-right">
+                                غير محدد حالياً
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-cream-200 p-4 space-y-1 shadow-2xs">
+                            <span class="text-[11px] font-bold text-cocoa-700 block">موقع الاستلام المنزلي</span>
+                            <p id="display-owner-location" class="text-sm sm:text-base font-extrabold text-cocoa-900">
+                                غير محدد حالياً
+                            </p>
+                        </div>
+
+                        <div id="owner-map-link-wrap" class="hidden sm:col-span-2">
+                            <a
+                                id="display-owner-map-link"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-2 bg-cocoa-900 hover:bg-caramel-600 text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-2xl transition-all shadow-2xs"
+                            >
+                                <span>فتح الموقع على الخريطة</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== تذييل الصفحة ==================== -->
+    <footer class="bg-cocoa-900 text-cream-200/85 py-6 text-center text-xs mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>© <span id="current-year"></span> <strong class="text-white">نمبر ون</strong> — مطبخ منزلي، كيك طازج عند الطلب</span>
+            <button type="button" onclick="openCustomerChat()" class="text-amber-300 hover:underline font-bold">
+                مراسلة صاحب المشروع مباشرة
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة سلة الطلبات (Cart Modal) ==================== -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-cocoa-900/60 backdrop-blur-xs" onclick="toggleCartModal()"></div>
+        <div class="relative z-10 mr-auto w-full max-w-md bg-cream-50 h-full shadow-2xl flex flex-col justify-between p-5 sm:p-6 overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between border-b border-cream-200 pb-4">
+                    <h3 class="font-serif text-2xl font-bold text-cocoa-900">سلة الطلبات</h3>
+                    <button type="button" onclick="toggleCartModal()" class="w-9 h-9 rounded-full bg-cream-200 hover:bg-cream-300 flex items-center justify-center font-bold text-cocoa-900">✕</button>
+                </div>
+
+                <div id="cart-items-list" class="py-4 space-y-3"></div>
+
+                <!-- إدخال كود التخفيض داخل السلة -->
+                <div class="bg-white p-3.5 rounded-2xl border border-cream-200 space-y-2 mb-3 shadow-2xs">
+                    <label for="cart-promo-input" class="block text-xs font-extrabold text-cocoa-900">
+                        كود التخفيض:
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input
+                            id="cart-promo-input"
+                            type="text"
+                            dir="ltr"
+                            maxlength="24"
+                            placeholder="أدخل كود التخفيض..."
+                            oninput="this.value = this.value.toUpperCase().replace(/\s+/g, '')"
+                            onkeydown="if(event.key==='Enter'){event.preventDefault(); applyPromoCodeFromInput('cart-promo-input');}"
+                            class="flex-1 bg-cream-50 border border-cream-200 focus:border-caramel-500 rounded-xl px-3 py-2 text-xs font-black tracking-wider text-cocoa-900 text-left uppercase focus:outline-none"
+                        >
+                        <button
+                            type="button"
+                            onclick="applyPromoCodeFromInput('cart-promo-input')"
+                            class="bg-cocoa-900 hover:bg-caramel-600 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs transition-all shrink-0"
+                        >
+                            تطبيق الكود
+                        </button>
+                    </div>
+                    <div id="cart-promo-status" class="text-[11px] font-bold text-cocoa-700">
+                        لم يتم تطبيق كود تخفيض بعد.
+                    </div>
+                </div>
+
+                <!-- بيانات الزبون وطريقة الاستلام -->
+                <div class="bg-white p-4 rounded-2xl border border-cream-200 space-y-3 mt-2 shadow-2xs">
+                    <span class="text-xs font-extrabold text-cocoa-900 block">بيانات الطلب والاستلام:</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input id="order-customer-name" type="text" placeholder="اسمك الكريم *" class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-xs text-cocoa-900 focus:outline-none focus:border-caramel-500">
+                        <input id="order-customer-phone" type="tel" dir="ltr" placeholder="رقم هاتفك *" class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-xs text-cocoa-900 text-right focus:outline-none focus:border-caramel-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setDeliveryMethod('استلام من البيت')" id="method-pickup" class="bg-cocoa-900 text-white py-2 px-3 rounded-xl text-xs font-bold transition-all">
+                            استلام من البيت
+                        </button>
+                        <button type="button" onclick="setDeliveryMethod('توصيل للمنزل')" id="method-delivery" class="bg-cream-100 text-cocoa-900 py-2 px-3 rounded-xl text-xs font-bold transition-all">
+                            توصيل للمنزل
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <label id="customer-note-label" for="customer-note-input" class="block text-[11px] font-bold text-cocoa-700">
+                            العنوان أو ملاحظة إضافية (اختياري)
+                        </label>
+                        <input id="customer-note-input" type="text" oninput="clearDeliveryAddressError()" placeholder="عنوان أو ملاحظة إضافية (اختياري)..." class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-xs text-cocoa-900 focus:outline-none focus:border-caramel-500 transition-colors">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ملخص الفاتورة والإرسال -->
+            <div class="border-t border-cream-200 pt-4 mt-4 space-y-2.5">
+                <div id="cart-subtotal-row" class="hidden items-center justify-between text-xs font-bold text-cocoa-700">
+                    <span>المجموع قبل الخصم:</span>
+                    <span id="cart-subtotal-display">0 د.ع</span>
+                </div>
+                <div id="cart-discount-row" class="hidden items-center justify-between text-xs font-extrabold text-emerald-700">
+                    <span id="cart-discount-label">قيمة الخصم:</span>
+                    <span id="cart-discount-display">-0 د.ع</span>
+                </div>
+                <div class="flex items-center justify-between text-lg font-extrabold text-cocoa-900">
+                    <span>المجموع الكلي:</span>
+                    <span id="cart-total-display" class="text-caramel-600">0 د.ع</span>
+                </div>
+
+                <button type="button" onclick="submitOrderToOwner()" class="w-full flex items-center justify-center gap-2 bg-cocoa-900 hover:bg-caramel-600 text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-lg transition-all text-sm">
+                    <span>إرسال الطلب لصاحب المشروع</span>
+                </button>
+
+                <button type="button" onclick="sendWhatsAppOrder()" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-2xl transition-all text-xs">
+                    <span>إرسال عبر واتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة المراسلة المباشرة للزبون ==================== -->
+    <div id="customer-chat-modal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="absolute inset-0 bg-cocoa-900/60 backdrop-blur-xs" onclick="closeCustomerChat()"></div>
+        <div class="relative z-10 w-full sm:max-w-lg bg-white sm:rounded-3xl rounded-t-3xl shadow-2xl border border-cream-200 overflow-hidden flex flex-col h-[86vh] sm:h-[600px]">
+
+            <div class="bg-gradient-to-l from-cocoa-900 to-cocoa-800 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-sm sm:text-base">مراسلة مطبخ نمبر ون</h3>
+                    <p class="text-[11px] text-amber-200/90">تواصل مباشرة مع صاحب المشروع حول طلبك أو استفسارك</p>
+                </div>
+                <button type="button" onclick="closeCustomerChat()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold">✕</button>
+            </div>
+
+            <div class="px-4 py-2.5 bg-cream-50 border-b border-cream-200 flex items-center gap-2 text-xs">
+                <span class="font-bold text-cocoa-800 shrink-0">اسمك:</span>
+                <input id="chat-customer-name" type="text" placeholder="اكتب اسمك ليظهر لصاحب المشروع" class="flex-1 bg-white border border-cream-200 rounded-xl px-3 py-1.5 text-xs text-cocoa-900 focus:outline-none focus:border-caramel-500">
+            </div>
+
+            <div id="customer-chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-[#FAF6F2]">
+                <!-- يتم تعبئتها عبر JavaScript -->
+            </div>
+
+            <form onsubmit="handleCustomerSendMessage(event)" class="p-3 bg-white border-t border-cream-200 flex items-center gap-2">
+                <input id="customer-chat-input" type="text" required placeholder="اكتب رسالتك هنا..." class="flex-1 bg-cream-50 border border-cream-200 focus:border-caramel-500 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-cocoa-900 focus:outline-none">
+                <button type="submit" class="bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold px-4 py-2.5 rounded-2xl text-xs sm:text-sm transition-all shrink-0">
+                    إرسال
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== إشعار منبثق سريع ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-cocoa-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-caramel-400/40 flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+            <span class="text-amber-300">✓</span>
+            <span id="toast-message">تم التحديث</span>
+        </div>
+    </div>
+
+    <script>
+        // مفاتيح التخزين المشتركة (الجديدة والقديمة)
+        const STORAGE_KEYS = {
+            SETTINGS: 'num1_settings_v2',
+            CONTACT: 'num1_contact_v2',
+            MENU: 'num1_menu_v2',
+            ORDERS: 'num1_orders_v2',
+            MESSAGES: 'num1_messages_v2',
+            CHATS: 'num1_chats_v2',
+            DISCOUNTS: 'num1_discounts_v2',
+            PROMO_CODES: 'num1_promo_codes_v2',
+            APPLIED_PROMO: 'num1_applied_promo_v2',
+            CLIENT_ID: 'num1_client_id_v2',
+            CUSTOMER_PROFILE: 'num1_customer_profile_v2',
+            LEGACY_SETTINGS: 'num1_settings',
+            LEGACY_MENU: 'num1_menu',
+            LEGACY_ORDERS: 'num1_orders',
+            LEGACY_MESSAGES: 'num1_messages',
+            LEGACY_DISCOUNTS: 'num1_discounts',
+            LEGACY_PROMO_CODES: 'num1_promo_codes'
+        };
+
+        // صورة SVG بديلة نظيفة بدون رموز مكسورة
+        function createCakeSvgDataUri(title, priceLabel, bgHex = '#3F251A', accentHex = '#FDE68A') {
+            const safeTitle = escapeXml(String(title || 'كيك نمبر ون').slice(0, 22));
+            const safePrice = escapeXml(String(priceLabel || '').slice(0, 18));
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+                    <defs>
+                        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="${bgHex}"/>
+                            <stop offset="100%" stop-color="#2A1710"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="450" fill="url(#bgGrad)"/>
+                    <circle cx="300" cy="148" r="56" fill="${accentHex}" fill-opacity="0.16"/>
+                    <text x="300" y="160" text-anchor="middle" fill="${accentHex}" font-family="Cairo, sans-serif" font-size="34" font-weight="800">#1</text>
+                    <text x="300" y="250" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, sans-serif" font-size="30" font-weight="800">${safeTitle}</text>
+                    <text x="300" y="298" text-anchor="middle" fill="${accentHex}" font-family="Cairo, sans-serif" font-size="22" font-weight="700">${safePrice}</text>
+                </svg>
+            `.trim();
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function escapeXml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // الأصناف الـ 9 الأساسية بالدينار العراقي
+        const defaultMenuItems = [
+            { id: 1, name: "البركاني", price: 10000, category: "volcano", badge: "الأكثر طلباً", image: "1000002648.jpg", description: "كيكة الشوكولاتة المنزلية الغنية بصوص الشوكولاتة ولمسات الفستق وحبيبات الكاكاو.", available: true },
+            { id: 2, name: "مني بركاني", price: 2000, category: "volcano", badge: "حجم فردي", image: "1000002648.jpg", description: "نفس نكهة البركاني الغنية بالشوكولاتة والفستق بحجم فردي مناسب للتحلية.", available: true },
+            { id: 3, name: "دسباسيتو كبير", price: 4000, category: "despacito", badge: "حجم كبير", image: "1000002651.jpg", description: "طبقات الكيك الطري مع كريمة الشوكولاتة المخفوقة وفتات البسكويت بحجم كبير.", available: true },
+            { id: 4, name: "دسباسيتو صغير", price: 1500, category: "despacito", badge: "حجم صغير", image: "1000002651.jpg", description: "دسباسيتو منزلي بكريمة الشوكولاتة الناعمة وفتات البسكويت بحجم صغير.", available: true },
+            { id: 5, name: "كيك السعادة", price: 5000, category: "special", badge: "تشكيلة منزلية", image: "1000002647.jpg", description: "كيكة الشوكولاتة المنزلية المزينة باللوتس وصوص الكراميل ورقائق الشوكولاتة.", available: true },
+            { id: 6, name: "كيك بالصحن كبير", price: 3000, category: "plate", badge: "حجم كبير", image: "1000002650.jpg", description: "كيك بيتي طري مع صوص الشوكولاتة وفتات البسكويت في صحن حجم كبير.", available: true },
+            { id: 7, name: "كيك بالصحن وسط", price: 2000, category: "plate", badge: "حجم وسط", image: "1000002650.jpg", description: "كيك منزلي بالشوكولاتة وفتات البسكويت في صحن حجم وسط مناسب للضيافة.", available: true },
+            { id: 8, name: "كان كيك", price: 2000, category: "special", badge: "مكسرات ولوتس", image: "1000002649.jpg", description: "طبقات كيك وكريمة الشوكولاتة مع المكسرات المجروشة وبسكويت اللوتس.", available: true },
+            { id: 9, name: "قطع كيك محشي", price: 1000, unit: "القطعه", category: "special", badge: "1,000 د.ع القطعه", image: "1000002646.jpg", description: "قطع كيك الشوكولاتة الطرية المحشية بالكريمة المخفوقة، تُباع بالقطعة.", available: true }
+        ];
+
+        let state = {
+            menuItems: JSON.parse(JSON.stringify(defaultMenuItems)),
+            ownerConfig: { phone: "", location: "", mapUrl: "" },
+            discounts: [],
+            promoCodes: [],
+            appliedPromoCode: null,
+            cart: {},
+            deliveryMethod: "استلام من البيت",
+            currentCategory: "all",
+            searchQuery: "",
+            allMessages: [],
+            allOrders: [],
+            clientSessionId: ""
+        };
+
+        function safeReadStorage(key, fallback = null) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw !== null ? JSON.parse(raw) : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function safeWriteStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function loadCustomerData() {
+            let cid = safeReadStorage(STORAGE_KEYS.CLIENT_ID, null);
+            if (!cid) {
+                cid = "cust_" + Date.now().toString(36) + "_" + Math.random().toString(36).substring(2, 6);
+                safeWriteStorage(STORAGE_KEYS.CLIENT_ID, cid);
+            }
+            state.clientSessionId = cid;
+
+            const savedContact = safeReadStorage(STORAGE_KEYS.CONTACT, null);
+            const savedSettings = safeReadStorage(STORAGE_KEYS.SETTINGS, null) || safeReadStorage(STORAGE_KEYS.LEGACY_SETTINGS, null);
+            const cfgSource = (savedContact && typeof savedContact === 'object')
+                ? savedContact
+                : (savedSettings && typeof savedSettings === 'object' ? savedSettings : null);
+
+            if (cfgSource) {
+                state.ownerConfig = {
+                    phone: cfgSource.phone || (savedSettings && savedSettings.phone) || "",
+                    location: cfgSource.location || cfgSource.address || (savedSettings && (savedSettings.location || savedSettings.address)) || "",
+                    mapUrl: cfgSource.mapUrl || (savedSettings && savedSettings.mapUrl) || ""
+                };
+            }
+
+            const savedMenu = safeReadStorage(STORAGE_KEYS.MENU, null) || safeReadStorage(STORAGE_KEYS.LEGACY_MENU, null);
+            if (Array.isArray(savedMenu) && savedMenu.length > 0) {
+                const availableOnly = savedMenu.filter(item => item && item.available !== false);
+                state.menuItems = availableOnly.length > 0 ? availableOnly : JSON.parse(JSON.stringify(defaultMenuItems));
+            } else {
+                state.menuItems = JSON.parse(JSON.stringify(defaultMenuItems));
+            }
+
+            const rawDiscounts = safeReadStorage(STORAGE_KEYS.DISCOUNTS, null) ?? safeReadStorage(STORAGE_KEYS.LEGACY_DISCOUNTS, []);
+            if (Array.isArray(rawDiscounts)) {
+                state.discounts = rawDiscounts;
+            } else if (rawDiscounts && typeof rawDiscounts === 'object' && Array.isArray(rawDiscounts.discounts)) {
+                state.discounts = rawDiscounts.discounts;
+            } else {
+                state.discounts = [];
+            }
+
+            const rawPromos = safeReadStorage(STORAGE_KEYS.PROMO_CODES, null) ?? safeReadStorage(STORAGE_KEYS.LEGACY_PROMO_CODES, null);
+            if (Array.isArray(rawPromos)) {
+                state.promoCodes = rawPromos;
+            } else if (rawDiscounts && typeof rawDiscounts === 'object' && Array.isArray(rawDiscounts.promoCodes)) {
+                state.promoCodes = rawDiscounts.promoCodes;
+            } else {
+                state.promoCodes = [];
+            }
+
+            const savedAppliedPromo = safeReadStorage(STORAGE_KEYS.APPLIED_PROMO, null);
+            const codeCandidate = typeof savedAppliedPromo === 'string'
+                ? savedAppliedPromo
+                : (savedAppliedPromo && savedAppliedPromo.code ? savedAppliedPromo.code : null);
+            const matchedPromo = codeCandidate ? findValidPromoCode(codeCandidate) : null;
+            state.appliedPromoCode = matchedPromo ? matchedPromo.code : null;
+
+            const savedOrders = safeReadStorage(STORAGE_KEYS.ORDERS, null) ?? safeReadStorage(STORAGE_KEYS.LEGACY_ORDERS, []);
+            state.allOrders = Array.isArray(savedOrders) ? savedOrders : [];
+
+            const savedMessages = safeReadStorage(STORAGE_KEYS.MESSAGES, null) ?? safeReadStorage(STORAGE_KEYS.LEGACY_MESSAGES, null);
+            const savedChats = safeReadStorage(STORAGE_KEYS.CHATS, null);
+            if (Array.isArray(savedMessages) && savedMessages.length > 0) {
+                state.allMessages = savedMessages;
+            } else if (Array.isArray(savedChats)) {
+                state.allMessages = savedChats;
+            } else {
+                state.allMessages = [];
+            }
+
+            const profile = safeReadStorage(STORAGE_KEYS.CUSTOMER_PROFILE, null);
+            if (profile) {
+                const orderName = document.getElementById('order-customer-name');
+                const orderPhone = document.getElementById('order-customer-phone');
+                const chatName = document.getElementById('chat-customer-name');
+                if (orderName && profile.name && !orderName.value) orderName.value = profile.name;
+                if (orderPhone && profile.phone && !orderPhone.value) orderPhone.value = profile.phone;
+                if (chatName && profile.name && !chatName.value) chatName.value = profile.name;
+            }
+        }
+
+        window.addEventListener('storage', (e) => {
+            const watchedKeys = [
+                STORAGE_KEYS.SETTINGS,
+                STORAGE_KEYS.CONTACT,
+                STORAGE_KEYS.MENU,
+                STORAGE_KEYS.MESSAGES,
+                STORAGE_KEYS.CHATS,
+                STORAGE_KEYS.DISCOUNTS,
+                STORAGE_KEYS.PROMO_CODES,
+                STORAGE_KEYS.LEGACY_SETTINGS,
+                STORAGE_KEYS.LEGACY_MENU,
+                STORAGE_KEYS.LEGACY_DISCOUNTS,
+                STORAGE_KEYS.LEGACY_PROMO_CODES
+            ];
+            if (watchedKeys.includes(e.key)) {
+                loadCustomerData();
+                applyOwnerConfigToCustomerUI();
+                renderOffersSection();
+                renderMenu(state.currentCategory);
+                updateCartUI();
+                renderCustomerChatMessages();
+            }
+        });
+
+        function applyOwnerConfigToCustomerUI() {
+            const phoneEl = document.getElementById('display-owner-phone');
+            const locEl = document.getElementById('display-owner-location');
+            const mapWrap = document.getElementById('owner-map-link-wrap');
+            const mapLink = document.getElementById('display-owner-map-link');
+
+            if (phoneEl) {
+                phoneEl.textContent = state.ownerConfig.phone ? state.ownerConfig.phone : "غير محدد حالياً";
+            }
+            if (locEl) {
+                locEl.textContent = state.ownerConfig.location ? state.ownerConfig.location : "غير محدد حالياً";
+            }
+            if (mapWrap && mapLink) {
+                const url = String(state.ownerConfig.mapUrl || "").trim();
+                if (url && /^https?:\/\//i.test(url)) {
+                    mapLink.href = url;
+                    mapWrap.classList.remove('hidden');
+                } else {
+                    mapWrap.classList.add('hidden');
+                }
+            }
+        }
+
+        // ==================== حساب التخفيضات وأكواد الخصم ====================
+        function isDiscountActive(disc) {
+            if (!disc || disc.active === false) return false;
+            if (disc.expiryDate) {
+                const endTs = new Date(`${disc.expiryDate}T23:59:59`).getTime();
+                if (!isNaN(endTs) && Date.now() > endTs) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function computeDiscountAmount(baseAmount, type, value) {
+            const base = Math.max(0, Number(baseAmount) || 0);
+            const val = Math.max(0, Number(value) || 0);
+            if (base <= 0 || val <= 0) return 0;
+            if (type === 'percent') {
+                const pct = Math.min(100, val);
+                return Math.min(base, Math.round((base * pct) / 100));
+            }
+            return Math.min(base, Math.round(val));
+        }
+
+        function getDirectDiscountForItem(item) {
+            const active = state.discounts.filter(d => isDiscountActive(d));
+            const specific = active.find(d => d.scope === 'product' && String(d.productId) === String(item.id));
+            if (specific) return specific;
+            const globalDisc = active.find(d => d.scope === 'all');
+            return globalDisc || null;
+        }
+
+        function findValidPromoCode(codeInput) {
+            const cleanCode = String(codeInput || '').trim().toUpperCase().replace(/\s+/g, '');
+            if (!cleanCode) return null;
+            return state.promoCodes.find(p =>
+                p &&
+                p.active !== false &&
+                String(p.code || '').trim().toUpperCase() === cleanCode
+            ) || null;
+        }
+
+        function getActivePromoObject() {
+            if (!state.appliedPromoCode) return null;
+            const found = findValidPromoCode(state.appliedPromoCode);
+            if (!found) {
+                state.appliedPromoCode = null;
+                safeWriteStorage(STORAGE_KEYS.APPLIED_PROMO, null);
+                return null;
+            }
+            return found;
+        }
+
+        function getItemPricing(item) {
+            const originalUnitPrice = Math.max(0, Number(item.price) || 0);
+            const directDisc = getDirectDiscountForItem(item);
+            const directOff = directDisc ? computeDiscountAmount(originalUnitPrice, directDisc.type, directDisc.value) : 0;
+            const priceAfterDirect = Math.max(0, originalUnitPrice - directOff);
+
+            const promo = getActivePromoObject();
+            const promoEligible = promo && (promo.scope !== 'product' || String(promo.productId) === String(item.id));
+            const promoOff = promoEligible ? computeDiscountAmount(priceAfterDirect, promo.type, promo.value) : 0;
+            const finalUnitPrice = Math.max(0, priceAfterDirect - promoOff);
+
+            return {
+                originalUnitPrice,
+                directDisc,
+                promoApplied: Boolean(promoEligible && promoOff > 0),
+                promoCode: promoEligible ? promo.code : null,
+                finalUnitPrice,
+                hasAnyDiscount: finalUnitPrice < originalUnitPrice
+            };
+        }
+
+        function applyPromoCodeFromInput(inputId) {
+            const inputEl = document.getElementById(inputId);
+            const cleanCode = String(inputEl ? inputEl.value : '').trim().toUpperCase().replace(/\s+/g, '');
+
+            if (!cleanCode) {
+                showToast("يرجى كتابة كود التخفيض أولاً.");
+                if (inputEl) inputEl.focus();
+                return;
+            }
+
+            const promo = findValidPromoCode(cleanCode);
+            if (!promo) {
+                showToast(`كود التخفيض "${cleanCode}" غير صحيح أو غير مفعّل.`);
+                updatePromoStatusUI();
+                return;
+            }
+
+            state.appliedPromoCode = promo.code;
+            safeWriteStorage(STORAGE_KEYS.APPLIED_PROMO, promo.code);
+
+            const offersInput = document.getElementById('offers-promo-input');
+            const cartInput = document.getElementById('cart-promo-input');
+            if (offersInput) offersInput.value = promo.code;
+            if (cartInput) cartInput.value = promo.code;
+
+            renderOffersSection();
+            renderMenu(state.currentCategory);
+            updateCartUI();
+            updatePromoStatusUI();
+            showToast(`تم تطبيق كود التخفيض "${promo.code}".`);
+        }
+
+        function clearAppliedPromoCode() {
+            state.appliedPromoCode = null;
+            safeWriteStorage(STORAGE_KEYS.APPLIED_PROMO, null);
+
+            const offersInput = document.getElementById('offers-promo-input');
+            const cartInput = document.getElementById('cart-promo-input');
+            if (offersInput) offersInput.value = '';
+            if (cartInput) cartInput.value = '';
+
+            renderOffersSection();
+            renderMenu(state.currentCategory);
+            updateCartUI();
+            updatePromoStatusUI();
+            showToast("تمت إزالة كود التخفيض.");
+        }
+
+        function updatePromoStatusUI() {
+            const offersFeedback = document.getElementById('offers-promo-feedback');
+            const cartStatus = document.getElementById('cart-promo-status');
+            const promo = getActivePromoObject();
+
+            if (!promo) {
+                if (offersFeedback) {
+                    offersFeedback.className = "text-[11px] font-bold text-cocoa-700 min-h-[18px]";
+                    offersFeedback.textContent = "أدخل كود التخفيض واضغط \"تطبيق الكود\".";
+                }
+                if (cartStatus) {
+                    cartStatus.className = "text-[11px] font-bold text-cocoa-700";
+                    cartStatus.textContent = "لم يتم تطبيق كود تخفيض بعد.";
+                }
+                return;
+            }
+
+            const valLabel = promo.type === 'percent'
+                ? `${Number(promo.value).toLocaleString('en-US')}%`
+                : `${Number(promo.value).toLocaleString('en-US')} د.ع`;
+            const scopeLabel = promo.scope === 'product'
+                ? `على منتج: ${promo.productName || 'محدد'}`
+                : "على كل المنتجات";
+
+            const activeHtml = `
+                <span class="text-emerald-700">✓ الكود <strong>${escapeHtml(promo.code)}</strong> مفعّل (خصم ${escapeHtml(valLabel)} ${escapeHtml(scopeLabel)})</span>
+                <button type="button" onclick="clearAppliedPromoCode()" class="mr-2 text-rose-700 underline font-extrabold">إزالة</button>
+            `;
+
+            if (offersFeedback) {
+                offersFeedback.className = "text-[11px] font-bold min-h-[18px] flex items-center flex-wrap gap-1";
+                offersFeedback.innerHTML = activeHtml;
+            }
+            if (cartStatus) {
+                cartStatus.className = "text-[11px] font-bold flex items-center flex-wrap gap-1";
+                cartStatus.innerHTML = activeHtml;
+            }
+        }
+
+        function renderOffersSection() {
+            const grid = document.getElementById('offers-grid');
+            if (!grid) return;
+
+            const activeDiscounts = state.discounts.filter(d => isDiscountActive(d));
+            const activePromos = state.promoCodes.filter(p => p && p.active !== false);
+            const cards = [];
+
+            activeDiscounts.forEach(d => {
+                const valText = d.type === 'percent'
+                    ? `خصم ${Number(d.value).toLocaleString('en-US')}%`
+                    : `خصم ${Number(d.value).toLocaleString('en-US')} د.ع`;
+
+                const targetProduct = d.scope === 'product'
+                    ? state.menuItems.find(m => String(m.id) === String(d.productId))
+                    : null;
+
+                const scopeLabel = targetProduct
+                    ? `على: ${targetProduct.name}`
+                    : (d.scope === 'product' && d.productName ? `على: ${d.productName}` : "على كل المنتجات");
+
+                let priceComparisonHtml = '';
+                if (targetProduct) {
+                    const orig = Number(targetProduct.price) || 0;
+                    const after = Math.max(0, orig - computeDiscountAmount(orig, d.type, d.value));
+                    priceComparisonHtml = `
+                        <div class="flex items-center gap-2 text-xs pt-1">
+                            <span class="line-through text-cocoa-700/70">${orig.toLocaleString('en-US')} د.ع</span>
+                            <span class="font-black text-emerald-700 text-sm">${after.toLocaleString('en-US')} د.ع</span>
+                        </div>
+                    `;
+                }
+
+                cards.push(`
+                    <div class="bg-white rounded-3xl border border-cream-200 p-5 shadow-soft flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="bg-amber-100 text-caramel-600 font-black text-xs px-3 py-1 rounded-full">
+                                    ${escapeHtml(valText)}
+                                </span>
+                                <span class="text-[11px] font-bold text-cocoa-700 bg-cream-100 px-2.5 py-1 rounded-xl">
+                                    ${escapeHtml(scopeLabel)}
+                                </span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-cocoa-900">
+                                ${escapeHtml(d.title || 'عرض خاص من مطبخ نمبر ون')}
+                            </h3>
+                            ${priceComparisonHtml}
+                        </div>
+                        <a href="#menu" class="inline-flex items-center justify-center bg-cream-100 hover:bg-cocoa-900 text-cocoa-900 hover:text-white font-extrabold text-xs py-2.5 px-4 rounded-2xl transition-all">
+                            تصفح قائمة الكيك
+                        </a>
+                    </div>
+                `);
+            });
+
+            activePromos.forEach(p => {
+                const valText = p.type === 'percent'
+                    ? `خصم ${Number(p.value).toLocaleString('en-US')}%`
+                    : `خصم ${Number(p.value).toLocaleString('en-US')} د.ع`;
+                const scopeLabel = p.scope === 'product'
+                    ? `منتج: ${p.productName || 'محدد'}`
+                    : "كل المنتجات";
+                const isSelected = state.appliedPromoCode && String(state.appliedPromoCode).toUpperCase() === String(p.code).toUpperCase();
+
+                cards.push(`
+                    <div class="bg-white rounded-3xl border ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-cream-200'} p-5 shadow-soft flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span dir="ltr" class="bg-cocoa-900 text-amber-200 font-black text-xs px-3 py-1 rounded-xl tracking-wider">
+                                    ${escapeHtml(p.code)}
+                                </span>
+                                <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl">
+                                    ${escapeHtml(valText)}
+                                </span>
+                            </div>
+                            <p class="text-xs font-bold text-cocoa-800">النطاق: ${escapeHtml(scopeLabel)}</p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="quickApplyPromoCode('${escapeJs(p.code)}')"
+                            class="w-full ${isSelected ? 'bg-emerald-600 text-white' : 'bg-cocoa-900 hover:bg-caramel-600 text-white'} font-extrabold text-xs py-2.5 px-4 rounded-2xl transition-all"
+                        >
+                            ${isSelected ? '✓ الكود مطبّق حالياً' : 'استخدام هذا الكود'}
+                        </button>
+                    </div>
+                `);
+            });
+
+            if (cards.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl border border-cream-200 p-7 text-center text-xs sm:text-sm text-cocoa-700">
+                        لا توجد عروض مباشرة حالياً. يمكنك إدخال كود التخفيض في الخانة المخصصة أعلاه إذا كان لديك كود فعّال.
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = cards.join('');
+            }
+
+            updatePromoStatusUI();
+        }
+
+        function quickApplyPromoCode(codeVal) {
+            const offersInput = document.getElementById('offers-promo-input');
+            const cartInput = document.getElementById('cart-promo-input');
+            if (offersInput) offersInput.value = codeVal;
+            if (cartInput) cartInput.value = codeVal;
+            applyPromoCodeFromInput('offers-promo-input');
+        }
+
+        // ==================== البحث والفلترة وعرض القائمة ====================
+        function handleSearchInput(val) {
+            state.searchQuery = String(val || '').trim().toLowerCase();
+            renderMenu(state.currentCategory);
+        }
+
+        function filterMenu(category) {
+            state.currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === category) {
+                    btn.className = "cat-btn bg-cocoa-900 text-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition-all";
+                } else {
+                    btn.className = "cat-btn bg-cream-100 hover:bg-cream-200 text-cocoa-900 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all";
+                }
+            });
+            renderMenu(category);
+        }
+
+        function renderMenu(category = "all") {
+            const grid = document.getElementById('cakes-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const items = state.menuItems.filter(item => {
+                const matchCat = category === "all" || item.category === category;
+                const matchSearch = !state.searchQuery ||
+                    String(item.name || '').toLowerCase().includes(state.searchQuery) ||
+                    String(item.description || '').toLowerCase().includes(state.searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-cream-50 border border-cream-200 rounded-3xl p-8 text-center text-sm text-cocoa-700">
+                        لا توجد أصناف مطابقة لبحثك أو الفئة المختارة.
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach(item => {
+                const pricing = getItemPricing(item);
+                const unitSuffix = item.unit ? ` / ${item.unit}` : '';
+                const finalPriceStr = `${pricing.finalUnitPrice.toLocaleString('en-US')} د.ع${unitSuffix}`;
+                const origPriceStr = `${pricing.originalUnitPrice.toLocaleString('en-US')} د.ع${unitSuffix}`;
+
+                const fallbackUri = createCakeSvgDataUri(item.name, finalPriceStr, '#3F251A', '#FDE68A');
+                const imgSrc = item.image && String(item.image).trim() !== '' ? item.image : fallbackUri;
+
+                const discountBadgeText = pricing.promoApplied && pricing.promoCode
+                    ? `خصم كود ${pricing.promoCode}`
+                    : (pricing.directDisc
+                        ? (pricing.directDisc.type === 'percent'
+                            ? `خصم ${Number(pricing.directDisc.value).toLocaleString('en-US')}%`
+                            : `خصم ${Number(pricing.directDisc.value).toLocaleString('en-US')} د.ع`)
+                        : null);
+
+                grid.insertAdjacentHTML('beforeend', `
+                    <article class="cake-card bg-white rounded-3xl overflow-hidden border border-cream-200 flex flex-col justify-between shadow-soft">
+                        <div>
+                            <div class="relative aspect-[4/3] bg-cream-100 overflow-hidden">
+                                <img
+                                    src="${escapeHtml(imgSrc)}"
+                                    onerror="this.onerror=null; this.src='${fallbackUri}';"
+                                    alt="${escapeHtml(item.name)}"
+                                    class="w-full h-full object-cover"
+                                >
+                                <span class="absolute top-3 right-3 bg-cocoa-900/90 text-amber-200 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-2xs">
+                                    ${escapeHtml(item.badge || 'طازج عند الطلب')}
+                                </span>
+                                ${discountBadgeText ? `
+                                    <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-2xs">
+                                        ${escapeHtml(discountBadgeText)}
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <div class="p-5 space-y-2">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-lg sm:text-xl font-extrabold text-cocoa-900">${escapeHtml(item.name)}</h3>
+                                    <div class="text-left shrink-0">
+                                        ${pricing.hasAnyDiscount ? `
+                                            <span class="block text-[11px] line-through text-cocoa-700/70 font-bold">
+                                                ${escapeHtml(origPriceStr)}
+                                            </span>
+                                        ` : ''}
+                                        <span class="inline-block ${pricing.hasAnyDiscount ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-caramel-600'} font-extrabold text-xs sm:text-sm px-3 py-1 rounded-xl">
+                                            ${escapeHtml(finalPriceStr)}
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="text-cocoa-700 text-xs sm:text-sm leading-relaxed">
+                                    ${escapeHtml(item.description || '')}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                            <button
+                                type="button"
+                                onclick="addToCart(${item.id})"
+                                class="flex-1 bg-cocoa-900 hover:bg-caramel-600 text-white font-extrabold py-2.5 px-4 rounded-2xl text-xs sm:text-sm transition-all"
+                            >
+                                أضف إلى السلة
+                            </button>
+                            <button
+                                type="button"
+                                onclick="quickOrderCake(${item.id})"
+                                class="bg-cream-100 hover:bg-cream-200 text-cocoa-900 font-extrabold py-2.5 px-3.5 rounded-2xl text-xs transition-all"
+                            >
+                                اطلب الآن
+                            </button>
+                        </div>
+                    </article>
+                `);
+            });
+        }
+
+        // ==================== سلة الطلبات وحساب الخصومات ====================
+        function addToCart(id) {
+            const item = state.menuItems.find(i => i.id == id);
+            if (!item) return;
+            state.cart[id] = (state.cart[id] || 0) + 1;
+            updateCartUI();
+            showToast(`تمت إضافة "${item.name}" إلى السلة`);
+        }
+
+        function quickOrderCake(id) {
+            const item = state.menuItems.find(i => i.id == id);
+            if (!item) return;
+            if (!state.cart[id]) {
+                state.cart[id] = 1;
+            }
+            updateCartUI();
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function changeQty(id, delta) {
+            if (!state.cart[id]) return;
+            state.cart[id] += delta;
+            if (state.cart[id] <= 0) delete state.cart[id];
+            updateCartUI();
+        }
+
+        function setDeliveryMethod(method) {
+            state.deliveryMethod = method;
+            const pickupBtn = document.getElementById('method-pickup');
+            const deliveryBtn = document.getElementById('method-delivery');
+            if (method === 'استلام من البيت') {
+                pickupBtn.className = "bg-cocoa-900 text-white py-2 px-3 rounded-xl text-xs font-bold transition-all";
+                deliveryBtn.className = "bg-cream-100 text-cocoa-900 py-2 px-3 rounded-xl text-xs font-bold transition-all";
+            } else {
+                deliveryBtn.className = "bg-cocoa-900 text-white py-2 px-3 rounded-xl text-xs font-bold transition-all";
+                pickupBtn.className = "bg-cream-100 text-cocoa-900 py-2 px-3 rounded-xl text-xs font-bold transition-all";
+            }
+            updateDeliveryAddressRequirementUI();
+        }
+
+        function updateDeliveryAddressRequirementUI() {
+            const isDelivery = state.deliveryMethod === 'توصيل للمنزل';
+            const noteInput = document.getElementById('customer-note-input');
+            const noteLabel = document.getElementById('customer-note-label');
+            if (!noteInput || !noteLabel) return;
+
+            if (isDelivery) {
+                noteInput.required = true;
+                noteInput.setAttribute('aria-required', 'true');
+                noteInput.placeholder = "عنوان التوصيل بالتفصيل (إجباري للتوصيل) *";
+                noteLabel.innerHTML = 'عنوان التوصيل وملاحظة التوصيل <span class="text-rose-600 font-extrabold">* (إجباري)</span>';
+                noteLabel.className = "block text-[11px] font-extrabold text-cocoa-900";
+            } else {
+                noteInput.required = false;
+                noteInput.removeAttribute('aria-required');
+                noteInput.placeholder = "عنوان أو ملاحظة إضافية (اختياري)...";
+                noteLabel.textContent = "العنوان أو ملاحظة إضافية (اختياري)";
+                noteLabel.className = "block text-[11px] font-bold text-cocoa-700";
+                clearDeliveryAddressError();
+            }
+        }
+
+        function clearDeliveryAddressError() {
+            const noteInput = document.getElementById('customer-note-input');
+            if (!noteInput) return;
+            noteInput.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/25', 'bg-rose-50/40');
+            if (!noteInput.classList.contains('border-cream-200')) {
+                noteInput.classList.add('border-cream-200');
+            }
+        }
+
+        function validateDeliveryAddressIfRequired(noteInput) {
+            if (state.deliveryMethod !== 'توصيل للمنزل') {
+                clearDeliveryAddressError();
+                return true;
+            }
+            const val = String(noteInput ? noteInput.value : '').trim();
+            if (!val) {
+                if (noteInput) {
+                    noteInput.classList.remove('border-cream-200');
+                    noteInput.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/25', 'bg-rose-50/40');
+                    noteInput.focus();
+                }
+                showToast("يرجى كتابة عنوان التوصيل لأنك اخترت توصيل للمنزل.");
+                return false;
+            }
+            clearDeliveryAddressError();
+            return true;
+        }
+
+        function calculateCartBreakdown() {
+            const ids = Object.keys(state.cart);
+            let totalQty = 0;
+            let subtotalBeforeDiscount = 0;
+            let totalAfterDirectDiscount = 0;
+            let eligibleForPromoAmount = 0;
+            const linesDetail = [];
+
+            const promo = getActivePromoObject();
+
+            ids.forEach(id => {
+                const item = state.menuItems.find(i => i.id == id);
+                if (!item) return;
+                const qty = Number(state.cart[id]) || 0;
+                if (qty <= 0) return;
+
+                const origUnit = Math.max(0, Number(item.price) || 0);
+                const directDisc = getDirectDiscountForItem(item);
+                const directUnitOff = directDisc ? computeDiscountAmount(origUnit, directDisc.type, directDisc.value) : 0;
+                const afterDirectUnit = Math.max(0, origUnit - directUnitOff);
+
+                const lineOrig = origUnit * qty;
+                const lineAfterDirect = afterDirectUnit * qty;
+
+                totalQty += qty;
+                subtotalBeforeDiscount += lineOrig;
+                totalAfterDirectDiscount += lineAfterDirect;
+
+                if (promo && (promo.scope !== 'product' || String(promo.productId) === String(item.id))) {
+                    eligibleForPromoAmount += lineAfterDirect;
+                }
+
+                linesDetail.push({
+                    item,
+                    qty,
+                    lineOrig,
+                    lineAfterDirect
+                });
+            });
+
+            const promoDiscountAmount = promo && eligibleForPromoAmount > 0
+                ? computeDiscountAmount(eligibleForPromoAmount, promo.type, promo.value)
+                : 0;
+
+            const totalDirectDiscountAmount = Math.max(0, subtotalBeforeDiscount - totalAfterDirectDiscount);
+            const finalTotal = Math.max(0, totalAfterDirectDiscount - promoDiscountAmount);
+
+            return {
+                totalQty,
+                subtotalBeforeDiscount,
+                totalDirectDiscountAmount,
+                promo,
+                promoDiscountAmount,
+                finalTotal,
+                linesDetail
+            };
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-items-list');
+            const countBadge = document.getElementById('nav-cart-count');
+            const totalDisplay = document.getElementById('cart-total-display');
+            const subtotalRow = document.getElementById('cart-subtotal-row');
+            const subtotalDisplay = document.getElementById('cart-subtotal-display');
+            const discountRow = document.getElementById('cart-discount-row');
+            const discountLabel = document.getElementById('cart-discount-label');
+            const discountDisplay = document.getElementById('cart-discount-display');
+
+            const breakdown = calculateCartBreakdown();
+            list.innerHTML = '';
+
+            if (breakdown.linesDetail.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-cocoa-700 text-sm">السلة فارغة حالياً، اختر الكيك المفضل لديك.</div>`;
+            } else {
+                breakdown.linesDetail.forEach(({ item, qty, lineOrig, lineAfterDirect }) => {
+                    const hasLineDiscount = lineAfterDirect < lineOrig;
+                    list.insertAdjacentHTML('beforeend', `
+                        <div class="flex items-center justify-between bg-white p-3.5 rounded-2xl border border-cream-200 shadow-2xs">
+                            <div>
+                                <h4 class="font-extrabold text-sm text-cocoa-900">${escapeHtml(item.name)}</h4>
+                                <div class="flex items-center gap-2">
+                                    ${hasLineDiscount ? `
+                                        <span class="text-[11px] line-through text-cocoa-700/70">${lineOrig.toLocaleString('en-US')} د.ع</span>
+                                    ` : ''}
+                                    <span class="text-xs ${hasLineDiscount ? 'text-emerald-700' : 'text-caramel-600'} font-bold">${lineAfterDirect.toLocaleString('en-US')} د.ع</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 font-bold text-cocoa-900">-</button>
+                                <span class="font-extrabold text-sm w-5 text-center">${qty}</span>
+                                <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-cocoa-900 text-white font-bold">+</button>
+                            </div>
+                        </div>
+                    `);
+                });
+            }
+
+            const totalSavings = breakdown.totalDirectDiscountAmount + breakdown.promoDiscountAmount;
+            if (totalSavings > 0 && breakdown.linesDetail.length > 0) {
+                subtotalRow.classList.remove('hidden');
+                subtotalRow.classList.add('flex');
+                subtotalDisplay.textContent = `${breakdown.subtotalBeforeDiscount.toLocaleString('en-US')} د.ع`;
+
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                discountLabel.textContent = breakdown.promo
+                    ? `قيمة الخصم (كود ${breakdown.promo.code}):`
+                    : "قيمة التخفيض:";
+                discountDisplay.textContent = `-${totalSavings.toLocaleString('en-US')} د.ع`;
+            } else {
+                subtotalRow.classList.add('hidden');
+                subtotalRow.classList.remove('flex');
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+
+            countBadge.textContent = breakdown.totalQty;
+            totalDisplay.textContent = `${breakdown.finalTotal.toLocaleString('en-US')} د.ع`;
+            updatePromoStatusUI();
+        }
+
+        function toggleCartModal() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+            updatePromoStatusUI();
+        }
+
+        function submitOrderToOwner() {
+            const breakdown = calculateCartBreakdown();
+            if (breakdown.linesDetail.length === 0) {
+                showToast("السلة فارغة، أضف أصنافاً أولاً.");
+                return;
+            }
+
+            const nameInput = document.getElementById('order-customer-name');
+            const phoneInput = document.getElementById('order-customer-phone');
+            const noteInput = document.getElementById('customer-note-input');
+
+            const customerName = nameInput.value.trim();
+            const customerPhone = phoneInput.value.trim();
+            const note = noteInput.value.trim();
+
+            if (!customerName) {
+                showToast("يرجى كتابة اسمك الكريم.");
+                nameInput.focus();
+                return;
+            }
+
+            if (!customerPhone) {
+                showToast("يرجى كتابة رقم هاتفك.");
+                phoneInput.focus();
+                return;
+            }
+
+            if (!validateDeliveryAddressIfRequired(noteInput)) {
+                return;
+            }
+
+            safeWriteStorage(STORAGE_KEYS.CUSTOMER_PROFILE, { name: customerName, phone: customerPhone });
+            const chatNameInput = document.getElementById('chat-customer-name');
+            if (chatNameInput) chatNameInput.value = customerName;
+
+            const itemsSummary = breakdown.linesDetail.map(d => `${d.item.name} (×${d.qty})`);
+            const totalSavings = breakdown.totalDirectDiscountAmount + breakdown.promoDiscountAmount;
+            const promoLine = breakdown.promo ? `\n• كود التخفيض: ${breakdown.promo.code}` : '';
+            const discountLine = totalSavings > 0 ? `\n• قيمة الخصم: -${totalSavings.toLocaleString('en-US')} د.ع` : '';
+
+            const orderId = "ORD-" + Math.floor(1000 + Math.random() * 9000);
+            const orderText = `طلب جديد (${orderId})\n• الاسم: ${customerName}\n• الهاتف: ${customerPhone}\n• الأصناف: ${itemsSummary.join(' ، ')}\n• الاستلام: ${state.deliveryMethod}${note ? `\n• ملاحظة: ${note}` : ''}${promoLine}${discountLine}\n• المجموع الكلي: ${breakdown.finalTotal.toLocaleString('en-US')} د.ع`;
+
+            const newOrder = {
+                id: orderId,
+                threadId: state.clientSessionId,
+                customerName,
+                customerPhone,
+                itemsText: itemsSummary.join(' ، '),
+                deliveryMethod: state.deliveryMethod,
+                note,
+                promoCode: breakdown.promo ? breakdown.promo.code : null,
+                discountAmount: totalSavings,
+                totalPrice: breakdown.finalTotal,
+                status: "قيد الانتظار",
+                timestamp: Date.now()
+            };
+
+            const newMsg = {
+                id: "msg_" + Date.now(),
+                threadId: state.clientSessionId,
+                senderRole: "customer",
+                senderName: `${customerName} (${customerPhone})`,
+                text: orderText,
+                readByAdmin: false,
+                timestamp: Date.now()
+            };
+
+            state.allOrders.unshift(newOrder);
+            state.allMessages.push(newMsg);
+            safeWriteStorage(STORAGE_KEYS.ORDERS, state.allOrders);
+            safeWriteStorage(STORAGE_KEYS.MESSAGES, state.allMessages);
+            safeWriteStorage(STORAGE_KEYS.CHATS, state.allMessages);
+
+            state.cart = {};
+            updateCartUI();
+            document.getElementById('cart-modal').classList.add('hidden');
+            openCustomerChat();
+            showToast(`تم إرسال طلبك (${orderId}).`);
+        }
+
+        function sendWhatsAppOrder() {
+            const breakdown = calculateCartBreakdown();
+            if (breakdown.linesDetail.length === 0) return;
+
+            const customerName = document.getElementById('order-customer-name').value.trim() || "زبون";
+            const customerPhone = document.getElementById('order-customer-phone').value.trim();
+            const noteInput = document.getElementById('customer-note-input');
+            const note = noteInput ? noteInput.value.trim() : "";
+
+            if (!validateDeliveryAddressIfRequired(noteInput)) {
+                return;
+            }
+
+            const lines = ["مرحباً مطبخ نمبر ون، أود طلب:"];
+
+            breakdown.linesDetail.forEach(d => {
+                lines.push(`- ${d.item.name} (العدد: ${d.qty})`);
+            });
+            lines.push(`الاسم: ${customerName}`);
+            if (customerPhone) lines.push(`الهاتف: ${customerPhone}`);
+            lines.push(`الاستلام: ${state.deliveryMethod}`);
+            if (note) lines.push(`ملاحظة: ${note}`);
+            if (breakdown.promo) lines.push(`كود التخفيض: ${breakdown.promo.code}`);
+            const totalSavings = breakdown.totalDirectDiscountAmount + breakdown.promoDiscountAmount;
+            if (totalSavings > 0) lines.push(`قيمة الخصم: -${totalSavings.toLocaleString('en-US')} د.ع`);
+            lines.push(`المجموع: ${breakdown.finalTotal.toLocaleString('en-US')} د.ع`);
+
+            const cleanPhone = String(state.ownerConfig.phone || "").replace(/\D+/g, '').replace(/^0/, '964');
+            window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==================== المراسلة المباشرة للزبون ====================
+        function openCustomerChat() {
+            document.getElementById('customer-chat-modal').classList.remove('hidden');
+            document.getElementById('customer-unread-dot').classList.add('hidden');
+            renderCustomerChatMessages();
+        }
+
+        function closeCustomerChat() {
+            document.getElementById('customer-chat-modal').classList.add('hidden');
+        }
+
+        function renderCustomerChatMessages() {
+            const box = document.getElementById('customer-chat-messages');
+            if (!box) return;
+            const myMsgs = state.allMessages.filter(m => m.threadId === state.clientSessionId);
+
+            if (myMsgs.length === 0) {
+                box.innerHTML = `
+                    <div class="text-center py-8 text-xs text-cocoa-700">
+                        أهلاً بك في مطبخ نمبر ون. اكتب رسالتك وسنرد عليك في أقرب وقت.
+                    </div>
+                `;
+                return;
+            }
+
+            box.innerHTML = '';
+            myMsgs.forEach(m => {
+                const isCustomer = m.senderRole === 'customer';
+                const timeStr = new Date(m.timestamp || Date.now()).toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+                box.insertAdjacentHTML('beforeend', `
+                    <div class="flex flex-col ${isCustomer ? 'items-start' : 'items-end'}">
+                        <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm whitespace-pre-line shadow-2xs ${
+                            isCustomer
+                                ? 'bg-cocoa-900 text-white rounded-br-xs'
+                                : 'bg-white text-cocoa-900 border border-cream-200 rounded-bl-xs'
+                        }">
+                            ${escapeHtml(m.text)}
+                        </div>
+                        <span class="text-[10px] text-cocoa-700/70 mt-1 px-1">${isCustomer ? 'أنت' : 'نمبر ون'} • ${timeStr}</span>
+                    </div>
+                `);
+            });
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function handleCustomerSendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('customer-chat-input');
+            const nameInput = document.getElementById('chat-customer-name');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const senderName = (nameInput.value.trim() || "زبون");
+            input.value = '';
+
+            const msgObj = {
+                id: "msg_" + Date.now(),
+                threadId: state.clientSessionId,
+                senderRole: "customer",
+                senderName,
+                text,
+                readByAdmin: false,
+                timestamp: Date.now()
+            };
+
+            state.allMessages.push(msgObj);
+            safeWriteStorage(STORAGE_KEYS.MESSAGES, state.allMessages);
+            safeWriteStorage(STORAGE_KEYS.CHATS, state.allMessages);
+            renderCustomerChatMessages();
+            showToast("تم إرسال رسالتك.");
+        }
+
+        // ==================== أدوات مساعدة ====================
+        function escapeHtml(value) {
+            if (value === null || value === undefined) return "";
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function escapeJs(value) {
+            return String(value || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            const heroImg = document.getElementById('hero-featured-img');
+            if (heroImg) {
+                const heroFallback = createCakeSvgDataUri("نمبر ون", "كيك منزلي فاخر", "#3F251A", "#FDE68A");
+                heroImg.onerror = () => {
+                    heroImg.onerror = null;
+                    heroImg.src = heroFallback;
+                };
+            }
+
+            loadCustomerData();
+            if (state.appliedPromoCode) {
+                const offersInput = document.getElementById('offers-promo-input');
+                const cartInput = document.getElementById('cart-promo-input');
+                if (offersInput) offersInput.value = state.appliedPromoCode;
+                if (cartInput) cartInput.value = state.appliedPromoCode;
+            }
+            applyOwnerConfigToCustomerUI();
+            updateDeliveryAddressRequirementUI();
+            renderOffersSection();
+            renderMenu('all');
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
