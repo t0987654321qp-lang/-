@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نمبر ون | مطبخ كيك منزلي فاخر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'sans-serif'], serif: ['Amiri', 'serif'] },
+                    colors: {
+                        cream: { 50: '#FDF8F5', 100: '#F8EFEA', 200: '#EFE0D6' },
+                        cocoa: { 700: '#5A382A', 800: '#3E2419', 900: '#2B1810' },
+                        caramel: { 400: '#DFA366', 500: '#C88A4B', 600: '#A66D33' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FDF8F5; color: #2B1810; overflow-x: hidden; }
+        .glass-header { background: rgba(253, 248, 245, 0.94); backdrop-filter: blur(14px); }
+        .cake-card { transition: all 0.28s ease; }
+        .cake-card:hover { transform: translateY(-4px); box-shadow: 0 18px 28px -12px rgba(43, 24, 16, 0.14); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- الشريط العلوي -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-header border-b border-cream-200">
+        <div class="max-w-5xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <a href="#home" class="flex items-center gap-2.5">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-cocoa-900 to-caramel-600 flex items-center justify-center text-amber-300 font-serif text-xl font-bold shadow">#1</div>
+                <div>
+                    <span class="font-serif text-2xl font-bold text-cocoa-900 block leading-none">نمبر ون</span>
+                    <span class="text-[11px] text-caramel-600 font-bold">مطبخ كيك منزلي طازج</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2">
+                <button onclick="openCustomerChat()" class="relative flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white px-3.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm shadow">
+                    <span>💬 مراسلة</span>
+                    <span id="customer-unread-dot" class="hidden absolute -top-1 -right-1 w-3 h-3 bg-amber-400 border-2 border-white rounded-full"></span>
+                </button>
+                <button onclick="toggleCartModal()" class="flex items-center gap-2 bg-cocoa-900 hover:bg-cocoa-800 text-white px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm shadow">
+                    <span>🛒 سلتي</span>
+                    <span id="nav-cart-count" class="bg-caramel-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-extrabold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- الواجهة الترحيبية -->
+    <section id="home" class="pt-24 pb-10 sm:pt-32 sm:pb-14 text-center px-4">
+        <div class="max-w-3xl mx-auto">
+            <span class="inline-block bg-white border border-cream-200 px-4 py-1 rounded-full text-xs font-bold text-cocoa-800 mb-4 shadow-sm">
+                تحضير منزلي 100% — نخبز بحب في مطبخنا الخاص
+            </span>
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold text-cocoa-900 leading-tight mb-3">
+                أطيب كيك منزلي من <span class="text-caramel-600">نمبر ون</span>
+            </h1>
+            <p class="text-cocoa-700 text-sm sm:text-base mb-6">
+                اختر أصنافك المفضلة وأرسل طلبك مباشرة إلى صاحب المشروع أو عبر واتساب بضغطة زر
+            </p>
+            <div class="flex flex-wrap justify-center gap-2.5">
+                <a href="#menu" class="bg-cocoa-900 hover:bg-cocoa-800 text-white font-bold px-7 py-3.5 rounded-2xl shadow-lg text-sm">
+                    تصفح القائمة ↓
+                </a>
+                <button onclick="openCustomerChat()" class="bg-white hover:bg-cream-100 text-cocoa-900 border border-cream-200 font-bold px-6 py-3.5 rounded-2xl shadow-sm text-sm">
+                    💬 راسل صاحب المشروع
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التخفيضات وكود الخصم -->
+    <section id="discounts" class="py-8 bg-cream-100/70 border-y border-cream-200 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa-900">التخفيضات وكود الخصم</h2>
+                    <p class="text-xs text-cocoa-700">تُطبق العروض تلقائياً أو عبر إدخال كود الخصم</p>
+                </div>
+                <div class="bg-white p-2.5 rounded-2xl border border-cream-200 flex items-center gap-2">
+                    <input type="text" id="promo-input-section" placeholder="كود الخصم (مثال: NUM1)" class="uppercase bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-xs font-bold w-40">
+                    <button onclick="applyPromoFromInput('promo-input-section')" class="bg-caramel-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs">تطبيق</button>
+                </div>
+            </div>
+            <p id="promo-feedback-section" class="text-xs font-bold mb-3 hidden"></p>
+            <div id="active-discounts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+    </section>
+
+    <!-- قائمة الكيك -->
+    <section id="menu" class="py-12 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
+                <input type="text" id="search-input" oninput="renderMenu()" placeholder="ابحث عن صنف..." class="bg-white border border-cream-200 rounded-2xl px-4 py-2.5 text-sm font-semibold sm:w-72">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <button onclick="setCategory('الكل')" data-cat="الكل" class="cat-btn bg-cocoa-900 text-white px-4 py-2 rounded-2xl text-xs font-bold shrink-0">الكل</button>
+                    <button onclick="setCategory('كيك عائلي')" data-cat="كيك عائلي" class="cat-btn bg-white text-cocoa-900 border border-cream-200 px-4 py-2 rounded-2xl text-xs font-bold shrink-0">كيك عائلي</button>
+                    <button onclick="setCategory('قوالب فردية')" data-cat="قوالب فردية" class="cat-btn bg-white text-cocoa-900 border border-cream-200 px-4 py-2 rounded-2xl text-xs font-bold shrink-0">قوالب فردية</button>
+                    <button onclick="setCategory('قطع وصحون')" data-cat="قطع وصحون" class="cat-btn bg-white text-cocoa-900 border border-cream-200 px-4 py-2 rounded-2xl text-xs font-bold shrink-0">قطع وصحون</button>
+                </div>
+            </div>
+
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm" data-static-fallback="true">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">كيك عائلي</span>
+                            <span class="text-[11px] font-extrabold bg-caramel-500 text-white px-2.5 py-0.5 rounded-full">الأكثر طلباً</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">كيك البركاني</h3>
+                        <p class="text-xs text-cocoa-700 mt-1">قالب كيك شوكولاتة فاخر بصوص النوتيلا والكاكاو الساخن.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-base font-black text-caramel-600">10,000 د.ع</span>
+                        </div>
+                        <button onclick="updateCart('cake-1', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>
+                    </div>
+                </div>
+                <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm" data-static-fallback="true">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">قوالب فردية</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">مني بركاني</h3>
+                        <p class="text-xs text-cocoa-700 mt-1">حجم فردي مثالي لعشاق البركاني الغني بصوص الشوكولاتة.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-base font-black text-caramel-600">2,000 د.ع</span>
+                        </div>
+                        <button onclick="updateCart('cake-2', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>
+                    </div>
+                </div>
+                <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm" data-static-fallback="true">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">كيك عائلي</span>
+                            <span class="text-[11px] font-extrabold bg-caramel-500 text-white px-2.5 py-0.5 rounded-full">مميز</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">دسباسيتو كبير</h3>
+                        <p class="text-xs text-cocoa-700 mt-1">طبقات كيك إسفنجي رطب مع موس الشوكولاتة الغني.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-base font-black text-caramel-600">4,000 د.ع</span>
+                        </div>
+                        <button onclick="updateCart('cake-3', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>
+                    </div>
+                </div>
+                <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm" data-static-fallback="true">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">قوالب فردية</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">دسباسيتو صغير</h3>
+                        <p class="text-xs text-cocoa-700 mt-1">قالب دسباسيتو فردي بطعم الشوكولاتة الذائبة.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-base font-black text-caramel-600">1,500 د.ع</span>
+                        </div>
+                        <button onclick="updateCart('cake-4', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>
+                    </div>
+                </div>
+                <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm" data-static-fallback="true">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">كيك عائلي</span>
+                            <span class="text-[11px] font-extrabold bg-caramel-500 text-white px-2.5 py-0.5 rounded-full">جديد</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">كيك السعادة</h3>
+                        <p class="text-xs text-cocoa-700 mt-1">توليفة منزلية خاصة من الكيك الطري والكريمة الفاخرة.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-base font-black text-caramel-600">5,000 د.ع</span>
+                        </div>
+                        <button onclick="updateCart('cake-5', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>
+                    </div>
+                </div>
+                <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm" data-static-fallback="true">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">قطع وصحون</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">كيك بالصحن كبير</h3>
+                        <p class="text-xs text-cocoa-700 mt-1">قطعة كيك منزلية كبيرة مزينة بالصوص والمكسرات.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-base font-black text-caramel-600">3,000 د.ع</span>
+                        </div>
+                        <button onclick="updateCart('cake-6', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>
+                    </div>
+                </div>
+                <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm" data-static-fallback="true">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">قطع وصحون</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">كيك بالصحن وسط</h3>
+                        <p class="text-xs text-cocoa-700 mt-1">صحن كيك منزلي طازج بحجم وسط.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-base font-black text-caramel-600">2,000 د.ع</span>
+                        </div>
+                        <button onclick="updateCart('cake-7', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>
+                    </div>
+                </div>
+                <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm" data-static-fallback="true">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">قوالب فردية</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">كان كيك</h3>
+                        <p class="text-xs text-cocoa-700 mt-1">علبة كيك متعددة الطبقات محضرة طازجة يومياً.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-base font-black text-caramel-600">2,000 د.ع</span>
+                        </div>
+                        <button onclick="updateCart('cake-8', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>
+                    </div>
+                </div>
+                <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm" data-static-fallback="true">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">قطع وصحون</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">قطع كيك محشي</h3>
+                        <p class="text-xs text-cocoa-700 mt-1">قطع كيك طرية محشية بالكريمة والشوكولاتة.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-base font-black text-caramel-600">1,000 د.ع</span>
+                        </div>
+                        <button onclick="updateCart('cake-9', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- معلومات التواصل -->
+    <footer class="bg-cocoa-900 text-cream-50 py-10 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+                <h3 class="font-serif text-2xl font-bold">مطبخ نمبر ون للكيك المنزلي</h3>
+                <p id="display-location" class="text-xs text-cream-200 mt-1">📍 الموقع: يُحدد عند التواصل</p>
+                <p id="display-phone" class="text-xs text-cream-200 mt-1">📞 واتساب: متاح للطلبات</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="openCustomerChat()" class="bg-amber-500 hover:bg-amber-400 text-cocoa-900 font-extrabold px-5 py-2.5 rounded-2xl text-xs">💬 مراسلة داخل الموقع</button>
+                <a id="whatsapp-direct-btn" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-2.5 rounded-2xl text-xs">تواصل واتساب مباشر</a>
+                <a id="map-link-btn" href="#" target="_blank" class="hidden bg-caramel-600 text-white font-bold px-4 py-2.5 rounded-2xl text-xs">الموقع على الخريطة 🗺️</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة السلة -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-cocoa-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-cream-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-cream-200 max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 bg-white border-b border-cream-200 flex items-center justify-between">
+                <h3 class="font-serif text-2xl font-bold">سلة طلباتك</h3>
+                <button onclick="toggleCartModal()" class="w-8 h-8 rounded-full bg-cream-100 font-bold">✕</button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-3 flex-1">
+                <div id="cart-items-container" class="space-y-2"></div>
+
+                <!-- كود الخصم -->
+                <div class="bg-white p-3 rounded-2xl border border-cream-200">
+                    <div class="flex gap-2">
+                        <input type="text" id="promo-input-cart" placeholder="كود التخفيض..." class="uppercase flex-1 bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-xs font-bold">
+                        <button onclick="applyPromoFromInput('promo-input-cart')" class="bg-cocoa-900 text-white font-bold px-3.5 py-2 rounded-xl text-xs">تطبيق</button>
+                    </div>
+                    <p id="promo-feedback-cart" class="text-xs font-bold mt-1 hidden"></p>
+                </div>
+
+                <!-- بيانات الزبون -->
+                <div class="bg-white p-3.5 rounded-2xl border border-cream-200 space-y-2.5">
+                    <input type="text" id="cust-name" placeholder="اسمك الكريم *" class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                    <input type="tel" id="cust-phone" placeholder="رقم هاتفك *" class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-sm font-semibold">
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setDeliveryMethod('استلام من البيت')" id="btn-pickup" class="py-2 px-3 rounded-xl text-xs font-extrabold border bg-cream-100">استلام من البيت</button>
+                        <button type="button" onclick="setDeliveryMethod('توصيل للمنزل')" id="btn-delivery" class="py-2 px-3 rounded-xl text-xs font-extrabold border bg-cocoa-900 text-white">توصيل للمنزل</button>
+                    </div>
+
+                    <div>
+                        <label id="address-label" class="block text-xs font-extrabold text-rose-700 mb-1">العنوان الكامل للتوصيل (إجباري) *</label>
+                        <input type="text" id="cust-address" required placeholder="المنطقة، أقرب نقطة دالة، رقم الدار..." class="w-full bg-cream-50 border-2 border-caramel-500 rounded-xl px-3 py-2 text-sm font-semibold">
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white border-t border-cream-200 space-y-2">
+                <div class="flex justify-between text-xs font-bold text-cocoa-700"><span>المجموع قبل الخصم:</span><span id="cart-subtotal">0 د.ع</span></div>
+                <div class="flex justify-between text-xs font-bold text-emerald-700"><span>التخفيض:</span><span id="cart-discount">- 0 د.ع</span></div>
+                <div class="flex justify-between text-base font-black pt-1 border-t border-cream-100"><span>المجموع الكلي:</span><span id="cart-total" class="text-caramel-600">0 د.ع</span></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    <button onclick="submitOrder('admin')" class="w-full bg-cocoa-900 hover:bg-cocoa-800 text-white font-extrabold py-3 px-3 rounded-2xl text-xs sm:text-sm shadow transition-all">
+                        📩 إرسال الطلب لصاحب المشروع
+                    </button>
+                    <button onclick="submitOrder('whatsapp')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 px-3 rounded-2xl text-xs sm:text-sm shadow transition-all">
+                        📲 إرسال عبر واتساب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة المراسلة المباشرة مع صاحب المشروع -->
+    <div id="chat-modal" class="hidden fixed inset-0 z-50 bg-cocoa-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-cream-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-cream-200 h-[80vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 bg-cocoa-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-base">مراسلة مطبخ نمبر ون</h3>
+                    <span class="text-[11px] text-emerald-300">● يصلك الرد في لوحة الأدمن والمحادثة مباشرة</span>
+                </div>
+                <button onclick="closeCustomerChat()" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+            </div>
+
+            <div id="chat-messages-box" class="flex-1 p-4 overflow-y-auto space-y-3"></div>
+
+            <form onsubmit="sendCustomerMessage(event)" class="p-3 bg-white border-t border-cream-200 flex gap-2">
+                <input type="text" id="chat-input" placeholder="اكتب رسالتك أو استفسارك..." class="flex-1 bg-cream-50 border border-cream-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                <button type="submit" class="bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs">إرسال</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-cocoa-900 text-white px-5 py-3 rounded-2xl text-xs font-bold shadow-xl"></div>
+
+    <script>
+        const STORAGE_KEYS = {
+            MENU: 'num1_menu_v3',
+            CONTACT: 'num1_contact_v3',
+            ORDERS: 'num1_orders_v3',
+            CHATS: 'num1_chats_v3',
+            DISCOUNTS: 'num1_discounts_v3',
+            PROMO_CODES: 'num1_promo_codes_v3',
+            CLIENT_ID: 'num1_client_id_v3',
+            FIREBASE: 'num1_firebase_url'
+        };
+
+        const defaultMenuItems = [
+            { id: 'cake-1', name: 'كيك البركاني', price: 10000, category: 'كيك عائلي', desc: 'قالب كيك شوكولاتة فاخر بصوص النوتيلا والكاكاو الساخن.', available: true, badge: 'الأكثر طلباً' },
+            { id: 'cake-2', name: 'مني بركاني', price: 2000, category: 'قوالب فردية', desc: 'حجم فردي مثالي لعشاق البركاني الغني بصوص الشوكولاتة.', available: true, badge: '' },
+            { id: 'cake-3', name: 'دسباسيتو كبير', price: 4000, category: 'كيك عائلي', desc: 'طبقات كيك إسفنجي رطب مع موس الشوكولاتة الغني.', available: true, badge: 'مميز' },
+            { id: 'cake-4', name: 'دسباسيتو صغير', price: 1500, category: 'قوالب فردية', desc: 'قالب دسباسيتو فردي بطعم الشوكولاتة الذائبة.', available: true, badge: '' },
+            { id: 'cake-5', name: 'كيك السعادة', price: 5000, category: 'كيك عائلي', desc: 'توليفة منزلية خاصة من الكيك الطري والكريمة الفاخرة.', available: true, badge: 'جديد' },
+            { id: 'cake-6', name: 'كيك بالصحن كبير', price: 3000, category: 'قطع وصحون', desc: 'قطعة كيك منزلية كبيرة مزينة بالصوص والمكسرات.', available: true, badge: '' },
+            { id: 'cake-7', name: 'كيك بالصحن وسط', price: 2000, category: 'قطع وصحون', desc: 'صحن كيك منزلي طازج بحجم وسط.', available: true, badge: '' },
+            { id: 'cake-8', name: 'كان كيك', price: 2000, category: 'قوالب فردية', desc: 'علبة كيك متعددة الطبقات محضرة طازجة يومياً.', available: true, badge: '' },
+            { id: 'cake-9', name: 'قطع كيك محشي', price: 1000, category: 'قطع وصحون', desc: 'قطع كيك طرية محشية بالكريمة والشوكولاتة.', available: true, badge: '' }
+        ];
+
+        function safeJsonParse(raw, fallback) {
+            if (!raw) return fallback;
+            try {
+                const parsed = JSON.parse(raw);
+                return parsed ?? fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        const storedMenu = safeJsonParse(localStorage.getItem(STORAGE_KEYS.MENU), defaultMenuItems);
+        const initialMenu = Array.isArray(storedMenu) && storedMenu.length ? storedMenu : defaultMenuItems;
+
+        let state = {
+            menuItems: initialMenu,
+            ownerConfig: safeJsonParse(localStorage.getItem(STORAGE_KEYS.CONTACT), { phone: '07700000000', location: 'الموصل — توصيل واستلام منزلي', mapUrl: '' }),
+            discounts: safeJsonParse(localStorage.getItem(STORAGE_KEYS.DISCOUNTS), []),
+            promoCodes: safeJsonParse(localStorage.getItem(STORAGE_KEYS.PROMO_CODES), []),
+            appliedPromo: null,
+            cart: {},
+            deliveryMethod: 'توصيل للمنزل',
+            currentCategory: 'الكل',
+            clientId: localStorage.getItem(STORAGE_KEYS.CLIENT_ID) || ('cust_' + Date.now() + '_' + Math.floor(Math.random() * 1000))
+        };
+        localStorage.setItem(STORAGE_KEYS.CLIENT_ID, state.clientId);
+
+        function getCloudUrl() { return (localStorage.getItem(STORAGE_KEYS.FIREBASE) || '').replace(/\/$/, ''); }
+
+        async function pushCloud(path, data) {
+            const url = getCloudUrl();
+            if (!url) return;
+            try {
+                await fetch(`${url}/numberOneStore/${path}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            } catch (e) {}
+        }
+
+        async function pullCloud() {
+            const url = getCloudUrl();
+            if (!url) return;
+            try {
+                const res = await fetch(`${url}/numberOneStore.json`);
+                if (!res.ok) return;
+                const d = await res.json();
+                if (!d) return;
+                if (Array.isArray(d.menu) && d.menu.length) { state.menuItems = d.menu; localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(d.menu)); }
+                if (d.contact) { state.ownerConfig = d.contact; localStorage.setItem(STORAGE_KEYS.CONTACT, JSON.stringify(d.contact)); }
+                if (Array.isArray(d.discounts)) { state.discounts = d.discounts; localStorage.setItem(STORAGE_KEYS.DISCOUNTS, JSON.stringify(d.discounts)); }
+                if (Array.isArray(d.promoCodes)) { state.promoCodes = d.promoCodes; localStorage.setItem(STORAGE_KEYS.PROMO_CODES, JSON.stringify(d.promoCodes)); }
+                if (d.chats) { localStorage.setItem(STORAGE_KEYS.CHATS, JSON.stringify(d.chats)); }
+                renderAll();
+                renderChatMessages();
+            } catch (e) {}
+        }
+
+        function formatIQD(num) { return Number(num || 0).toLocaleString('en-US') + ' د.ع'; }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 3200);
+        }
+
+        function getItemFinalPrice(item) {
+            let price = Number(item.price);
+            (state.discounts || []).filter(d => d.active && (d.scope === 'all' || d.productId === item.id)).forEach(d => {
+                price = d.type === 'percent' ? Math.max(0, Math.round(price - (price * (Number(d.value) / 100)))) : Math.max(0, price - Number(d.value));
+            });
+            return price;
+        }
+
+        function renderContact() {
+            document.getElementById('display-location').textContent = '📍 الموقع: ' + (state.ownerConfig.location || 'يُحدد عند الطلب');
+            document.getElementById('display-phone').textContent = '📞 واتساب: ' + (state.ownerConfig.phone || 'غير محدد');
+            const cleanPhone = (state.ownerConfig.phone || '').replace(/[^0-9]/g, '');
+            const waPhone = cleanPhone.startsWith('0') ? '964' + cleanPhone.slice(1) : cleanPhone;
+            document.getElementById('whatsapp-direct-btn').href = waPhone ? `https://wa.me/${waPhone}` : '#';
+            const mapBtn = document.getElementById('map-link-btn');
+            if (state.ownerConfig.mapUrl) { mapBtn.href = state.ownerConfig.mapUrl; mapBtn.classList.remove('hidden'); }
+            else { mapBtn.classList.add('hidden'); }
+        }
+
+        function renderDiscounts() {
+            const grid = document.getElementById('active-discounts-grid');
+            const active = (state.discounts || []).filter(d => d.active);
+            if (!active.length) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-3 text-center text-xs font-bold text-cocoa-700 border border-cream-200">استخدم كود الخصم في الأعلى أو تصفح أسعارنا المميزة بالأسفل</div>`;
+                return;
+            }
+            grid.innerHTML = active.map(d => {
+                const targetName = d.scope === 'all' ? 'على جميع الأصناف' : ('على: ' + (state.menuItems.find(m => m.id === d.productId)?.name || 'صنف محدد'));
+                const valText = d.type === 'percent' ? `خصم ${d.value}%` : `خصم ${formatIQD(d.value)}`;
+                return `<div class="bg-white border border-caramel-400/50 rounded-2xl p-3.5 shadow-sm flex items-center justify-between"><div><span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${valText}</span><h4 class="font-bold text-sm mt-1">${d.title}</h4><p class="text-xs text-cocoa-700">${targetName}</p></div></div>`;
+            }).join('');
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full bg-white border border-cream-200 rounded-3xl p-6 text-center text-xs font-bold text-cocoa-700">لا توجد أصناف مطابقة للبحث أو التصنيف الحالي.</div>`;
+            }
+        }
+
+        function setCategory(cat) {
+            state.currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = btn.dataset.cat === cat ? 'cat-btn bg-cocoa-900 text-white px-4 py-2 rounded-2xl text-xs font-bold shrink-0' : 'cat-btn bg-white text-cocoa-900 border border-cream-200 px-4 py-2 rounded-2xl text-xs font-bold shrink-0';
+            });
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+            const grid = document.getElementById('menu-grid');
+            const filtered = state.menuItems.filter(item => item.available !== false && (state.currentCategory === 'الكل' || item.category === state.currentCategory) && (!q || item.name.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.map(item => {
+                const finalPrice = getItemFinalPrice(item);
+                const hasDiscount = finalPrice < Number(item.price);
+                const qty = state.cart[item.id] || 0;
+                return `
+                    <div class="cake-card bg-white border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-bold bg-cream-100 px-2.5 py-0.5 rounded-full">${item.category}</span>
+                                ${item.badge ? `<span class="text-[11px] font-extrabold bg-caramel-500 text-white px-2.5 py-0.5 rounded-full">${item.badge}</span>` : ''}
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold">${item.name}</h3>
+                            <p class="text-xs text-cocoa-700 mt-1">${item.desc || ''}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between">
+                            <div>
+                                ${hasDiscount ? `<span class="text-xs line-through text-cocoa-700/60 block">${formatIQD(item.price)}</span>` : ''}
+                                <span class="text-base font-black text-caramel-600">${formatIQD(finalPrice)}</span>
+                            </div>
+                            ${qty === 0
+                                ? `<button onclick="updateCart('${item.id}', 1)" class="bg-cocoa-900 text-white font-bold px-4 py-2 rounded-2xl text-xs">+ أضف للسلة</button>`
+                                : `<div class="flex items-center gap-2 bg-cream-100 px-2 py-1 rounded-2xl"><button onclick="updateCart('${item.id}', -1)" class="w-7 h-7 rounded-xl bg-white font-black">-</button><span class="font-extrabold text-xs w-4 text-center">${qty}</span><button onclick="updateCart('${item.id}', 1)" class="w-7 h-7 rounded-xl bg-cocoa-900 text-white font-black">+</button></div>`}
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function updateCart(id, delta) {
+            const next = (state.cart[id] || 0) + delta;
+            if (next <= 0) delete state.cart[id]; else state.cart[id] = next;
+            renderMenu(); renderCart();
+        }
+
+        function applyPromoFromInput(inputId) {
+            const code = (document.getElementById(inputId).value || '').trim().toUpperCase();
+            const found = (state.promoCodes || []).find(p => p.active && p.code.toUpperCase() === code);
+            ['promo-feedback-section', 'promo-feedback-cart'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+                if (found) { el.textContent = `✓ تم تفعيل كود (${found.code})!`; el.classList.add('text-emerald-700'); }
+                else { el.textContent = '✕ كود الخصم غير صحيح.'; el.classList.add('text-rose-600'); }
+            });
+            state.appliedPromo = found || null;
+            renderCart();
+        }
+
+        function setDeliveryMethod(method) {
+            state.deliveryMethod = method;
+            const addrLabel = document.getElementById('address-label');
+            const addrInput = document.getElementById('cust-address');
+            if (method === 'توصيل للمنزل') {
+                document.getElementById('btn-delivery').className = 'py-2 px-3 rounded-xl text-xs font-extrabold border bg-cocoa-900 text-white';
+                document.getElementById('btn-pickup').className = 'py-2 px-3 rounded-xl text-xs font-extrabold border bg-cream-100';
+                addrLabel.textContent = 'العنوان الكامل للتوصيل (إجباري) *';
+                addrLabel.className = 'block text-xs font-extrabold text-rose-700 mb-1';
+                addrInput.required = true;
+                addrInput.placeholder = 'المنطقة، أقرب نقطة دالة، رقم الدار...';
+                addrInput.classList.add('border-2', 'border-caramel-500');
+            } else {
+                document.getElementById('btn-pickup').className = 'py-2 px-3 rounded-xl text-xs font-extrabold border bg-cocoa-900 text-white';
+                document.getElementById('btn-delivery').className = 'py-2 px-3 rounded-xl text-xs font-extrabold border bg-cream-100';
+                addrLabel.textContent = 'ملاحظة أو وقت الاستلام (اختياري)';
+                addrLabel.className = 'block text-xs font-bold text-cocoa-700 mb-1';
+                addrInput.required = false;
+                addrInput.placeholder = 'اكتب وقت الاستلام أو أي ملاحظة...';
+                addrInput.classList.remove('border-2', 'border-caramel-500');
+            }
+        }
+
+        function calculateCartTotals() {
+            let subtotal = 0, eligible = 0;
+            const lines = [];
+            Object.entries(state.cart).forEach(([id, qty]) => {
+                const item = state.menuItems.find(m => m.id === id);
+                if (!item) return;
+                const unitPrice = getItemFinalPrice(item);
+                const lineTotal = unitPrice * qty;
+                subtotal += lineTotal;
+                if (state.appliedPromo && (state.appliedPromo.scope === 'all' || state.appliedPromo.productId === item.id)) eligible += lineTotal;
+                lines.push({ id, name: item.name, qty, unitPrice, lineTotal });
+            });
+            let promoDiscount = 0;
+            if (state.appliedPromo && eligible > 0) {
+                promoDiscount = state.appliedPromo.type === 'percent' ? Math.round(eligible * (Number(state.appliedPromo.value) / 100)) : Math.min(eligible, Number(state.appliedPromo.value));
+            }
+            return { subtotal, promoDiscount, total: Math.max(0, subtotal - promoDiscount), lines };
+        }
+
+        function renderCart() {
+            document.getElementById('nav-cart-count').textContent = Object.values(state.cart).reduce((a, b) => a + b, 0);
+            const { subtotal, promoDiscount, total, lines } = calculateCartTotals();
+            document.getElementById('cart-items-container').innerHTML = lines.length
+                ? lines.map(l => `<div class="bg-white p-2.5 rounded-2xl border border-cream-200 flex items-center justify-between"><div><h4 class="font-bold text-xs">${l.name}</h4><span class="text-xs text-caramel-600 font-bold">${formatIQD(l.unitPrice)} × ${l.qty}</span></div><div class="flex items-center gap-1.5"><button onclick="updateCart('${l.id}', -1)" class="w-6 h-6 rounded-lg bg-cream-100 font-bold">-</button><span class="text-xs font-extrabold">${l.qty}</span><button onclick="updateCart('${l.id}', 1)" class="w-6 h-6 rounded-lg bg-cocoa-900 text-white font-bold">+</button></div></div>`).join('')
+                : `<div class="text-center py-6 text-xs font-bold text-cocoa-700">سلتك فارغة حالياً</div>`;
+            document.getElementById('cart-subtotal').textContent = formatIQD(subtotal);
+            document.getElementById('cart-discount').textContent = '- ' + formatIQD(promoDiscount);
+            document.getElementById('cart-total').textContent = formatIQD(total);
+        }
+
+        function toggleCartModal() { document.getElementById('cart-modal').classList.toggle('hidden'); renderCart(); }
+
+        async function submitOrder(channel) {
+            const { subtotal, promoDiscount, total, lines } = calculateCartTotals();
+            if (!lines.length) return showToast('يرجى إضافة صنف واحد على الأقل.');
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            if (!name || !phone) return showToast('يرجى كتابة الاسم ورقم الهاتف.');
+            if (state.deliveryMethod === 'توصيل للمنزل' && !address) {
+                document.getElementById('cust-address').focus();
+                return showToast('العنوان الكامل إجباري عند اختيار التوصيل!');
+            }
+
+            const orderObj = {
+                id: 'ORD-' + Date.now().toString().slice(-6),
+                clientId: state.clientId,
+                customerName: name,
+                customerPhone: phone,
+                deliveryMethod: state.deliveryMethod,
+                address: address || 'استلام من البيت',
+                items: lines,
+                subtotal,
+                discount: promoDiscount,
+                promoCode: state.appliedPromo ? state.appliedPromo.code : '',
+                total,
+                status: 'قيد الانتظار',
+                createdAt: new Date().toLocaleString('ar-IQ')
+            };
+
+            const orders = safeJsonParse(localStorage.getItem(STORAGE_KEYS.ORDERS), []);
+            orders.unshift(orderObj);
+            localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+            await pushCloud('orders', orders);
+
+            const itemsText = lines.map(l => `• ${l.name} (${l.qty}) = ${formatIQD(l.lineTotal)}`).join('\n');
+            const summaryText = `طلب جديد (${orderObj.id}):\nالاسم: ${name}\nالهاتف: ${phone}\nالاستلام: ${state.deliveryMethod}${address ? '\nالعنوان: ' + address : ''}\n${itemsText}\nالمجموع الكلي: ${formatIQD(total)}`;
+            await appendChatMessage('customer', summaryText, name, phone);
+
+            state.cart = {};
+            renderMenu(); renderCart(); toggleCartModal();
+
+            if (channel === 'whatsapp') {
+                const cleanPhone = (state.ownerConfig.phone || '').replace(/[^0-9]/g, '');
+                const waPhone = cleanPhone.startsWith('0') ? '964' + cleanPhone.slice(1) : cleanPhone;
+                const msg = `مرحباً مطبخ نمبر ون 🍰\n${summaryText}`;
+                window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+            } else {
+                showToast('تم إرسال طلبك إلى لوحة الأدمن والمحادثة بنجاح!');
+                openCustomerChat();
+            }
+        }
+
+        function openCustomerChat() { document.getElementById('chat-modal').classList.remove('hidden'); renderChatMessages(); }
+        function closeCustomerChat() { document.getElementById('chat-modal').classList.add('hidden'); }
+
+        async function appendChatMessage(sender, text, custName, custPhone) {
+            const chats = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CHATS), {});
+            if (!chats[state.clientId]) {
+                chats[state.clientId] = { clientId: state.clientId, customerName: custName || 'زبون نمبر ون', customerPhone: custPhone || '', messages: [] };
+            }
+            if (custName) chats[state.clientId].customerName = custName;
+            if (custPhone) chats[state.clientId].customerPhone = custPhone;
+            chats[state.clientId].messages.push({ sender, text, time: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' }) });
+            localStorage.setItem(STORAGE_KEYS.CHATS, JSON.stringify(chats));
+            await pushCloud('chats', chats);
+            renderChatMessages();
+        }
+
+        async function sendCustomerMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            await appendChatMessage('customer', text, document.getElementById('cust-name')?.value.trim(), document.getElementById('cust-phone')?.value.trim());
+        }
+
+        function renderChatMessages() {
+            const box = document.getElementById('chat-messages-box');
+            if (!box) return;
+            const chats = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CHATS), {});
+            const myChat = chats[state.clientId];
+            if (!myChat || !myChat.messages.length) {
+                box.innerHTML = `<div class="text-center text-xs text-cocoa-700 py-10">أرسل رسالتك أو طلبك ليصل مباشرة إلى لوحة الأدمن.</div>`;
+                return;
+            }
+            box.innerHTML = myChat.messages.map(m => {
+                const isCust = m.sender === 'customer';
+                return `<div class="flex flex-col ${isCust ? 'items-start' : 'items-end'}"><div class="max-w-[82%] px-4 py-2.5 rounded-2xl text-xs whitespace-pre-line ${isCust ? 'bg-cocoa-900 text-white rounded-br-none' : 'bg-white border border-cream-200 text-cocoa-900 rounded-bl-none shadow-sm'}">${m.text}</div><span class="text-[10px] text-cocoa-700 mt-1">${isCust ? 'أنت' : 'مطبخ نمبر ون'} • ${m.time}</span></div>`;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function renderAll() { renderContact(); renderDiscounts(); renderMenu(); renderCart(); }
+
+        window.addEventListener('storage', () => {
+            const updatedMenu = safeJsonParse(localStorage.getItem(STORAGE_KEYS.MENU), defaultMenuItems);
+            state.menuItems = Array.isArray(updatedMenu) && updatedMenu.length ? updatedMenu : defaultMenuItems;
+            state.ownerConfig = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CONTACT), state.ownerConfig);
+            state.discounts = safeJsonParse(localStorage.getItem(STORAGE_KEYS.DISCOUNTS), []);
+            state.promoCodes = safeJsonParse(localStorage.getItem(STORAGE_KEYS.PROMO_CODES), []);
+            renderAll(); renderChatMessages();
+        });
+
+        setDeliveryMethod('توصيل للمنزل');
+        renderAll();
+        pullCloud();
+        setInterval(pullCloud, 6000);
+    </script>
+</body>
+</html>
